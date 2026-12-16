@@ -259,16 +259,7 @@ canvas#confetti{position:fixed;inset:0;z-index:40;pointer-events:none}
   <span id="clock" title="Clic para iniciar o pausar el cronómetro de la clase">⏱ 00:00</span>
 </div>
 
-<!-- 1 PORTADA -->
-<section class="slide" data-m="Inicio">
-  <div class="orb in"><div class="ringo"></div><div class="ringo r2"></div><div class="core"></div><div class="eyes"><i></i><i></i></div></div>
-  <div class="tag in">Práctica docente · Ingeniería en Informática</div>
-  <h1 class="in"><span class="grad">Saca provecho de la IA</span></h1>
-  <p class="lead in" style="margin-top:12px">Intégrala en tu día a día</p>
-  <div class="bubble in"><span class="typing" id="typing"></span></div>
-</section>
-
-<!-- 2 PREGUNTA MOTIVADORA -->
+<!-- 1 PREGUNTA MOTIVADORA -->
 <section class="slide" data-m="Inicio">
   <div class="tag in">Pregunta para pensar</div>
   <h2 class="in">¿Qué le pedirías a un asistente <span class="grad">gratis</span><br>que trabaja para ti las 24 horas?</h2>
@@ -280,7 +271,7 @@ canvas#confetti{position:fixed;inset:0;z-index:40;pointer-events:none}
   <p class="hint in">Escribe en el chat: ¿qué tarea te gustaría que alguien hiciera por ti?</p>
 </section>
 
-<!-- 3 ENCUESTA -->
+<!-- 2 ENCUESTA -->
 <section class="slide" data-m="Inicio">
   <div class="tag in">Encuesta rápida</div>
   <h2 class="in">¿Has usado alguna vez una <span class="grad">herramienta de IA</span>?</h2>
@@ -294,6 +285,15 @@ canvas#confetti{position:fixed;inset:0;z-index:40;pointer-events:none}
     <button class="btn" onclick="vote('reset')">↺</button>
   </div>
   <p class="hint in">Los participantes responden en el chat y el maestro suma los votos aquí.</p>
+</section>
+
+<!-- 3 PORTADA -->
+<section class="slide" data-m="Inicio">
+  <div class="orb in"><div class="ringo"></div><div class="ringo r2"></div><div class="core"></div><div class="eyes"><i></i><i></i></div></div>
+  <div class="tag in">Práctica docente · Ingeniería en Informática</div>
+  <h1 class="in"><span class="grad">Saca provecho de la IA</span></h1>
+  <p class="lead in" style="margin-top:12px">Intégrala en tu día a día</p>
+  <div class="bubble in"><span class="typing" id="typing"></span></div>
 </section>
 
 <!-- 4 COMPETENCIA -->
@@ -2892,7 +2892,7 @@ setInterval(()=>{if(crun){cs++;clk.textContent='⏱ '+String(cs/60|0).padStart(2
 /* ---------- al entrar ---------- */
 let typed=false;
 function onEnter(i){
-  if(i===0&&!typed){typed=true;typeInto(document.getElementById('typing'),'Hola 👋 Soy tu asistente de IA. Hoy aprenderás a integrarme en tu día a día para que te ayude de verdad.',38)}
+  if(slides[i].querySelector('#typing')&&!typed){typed=true;typeInto(document.getElementById('typing'),'Hola 👋 Soy tu asistente de IA. Hoy aprenderás a integrarme en tu día a día para que te ayude de verdad.',38)}
   if(i===slides.length-1)confetti(220);
   if(slides[i].querySelector('#live'))LQ.enter();
 }
